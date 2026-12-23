@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b1b"><meta name="description" content="GHAREEB AI - مساعدك العقاري">
+<title>GHAREEB AI</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#071313;--panel:#102323;--panel2:#15302f;--teal:#35d6c2;--muted:#a9bfbc;--white:#effaf8;--red:#ff7777;--gold:#f4ca69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071313,#0b2020);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 18px 14px;border-bottom:1px solid #24403e;position:sticky;top:0;background:#071313ee;backdrop-filter:blur(12px);z-index:2}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:var(--teal);color:#05201e;display:grid;place-items:center;font-weight:900;font-size:22px}
+h1{font-size:21px;margin:0;letter-spacing:1px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:18px 14px 40px}.hero{padding:20px;border:1px solid #28514d;background:linear-gradient(135deg,#12302e,#0d1d1d);border-radius:20px}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:700}.hero h2{font-size:23px;margin:8px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid #1d3a38;border-radius:16px;padding:15px}.stat small{color:var(--muted)}.stat b{display:block;font-size:19px;margin-top:5px;color:var(--teal)}
+.card{margin-top:13px}.card h3{margin:0 0 12px;font-size:17px}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+label{display:block;font-size:13px;color:#c5d9d6;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #31514e;background:#081918;color:var(--white);font:inherit;outline:none}input:focus{border-color:var(--teal)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:12px;padding:13px;margin-top:14px;background:var(--teal);color:#06201e;font-weight:800;font-size:15px}
+.result{display:none;margin-top:13px;padding:14px;border-radius:13px;background:#0a1b1a;border:1px solid #2a5651;line-height:1.8}.result strong{color:var(--teal)}.warn{color:var(--gold)}.good{color:var(--teal)}.bad{color:var(--red)}
+footer{text-align:center;color:#76918d;font-size:11px;padding:22px}
+@media(max-width:430px){.row{grid-template-columns:1fr}.grid{gap:8px}.stat{padding:12px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">غ</div><div><h1>GHAREEB AI</h1><p>مساعدك العقاري الذكي</p></div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">نسخة أولية · MVP</div><h2>خلّي الأرقام تحكم الصفقة</h2><p>قيّم صفقة شراء وتشطيب وإعادة بيع قبل ما تربط فلوسك. غريب يحسب التكلفة والربح والعائد، ويطلع لك تحذير مبدئي.</p></section>
+<div class="grid"><div class="stat"><small>نطاق البحث الأساسي</small><b>الحضرة الجديدة</b></div><div class="stat"><small>نطاق التوسع</small><b>حي شرق · الإسكندرية</b></div></div>
+<section class="card">
+<h3>حاسبة تقييم الصفقة</h3><p class="hint">أدخل أرقام الصفقة بالجنيه المصري. الحساب تقديري ولا يغني عن معاينة الشقة والتحقق القانوني ومقارنة أسعار البيع الفعلية.</p>
+<div class="row"><div><label for="buy">سعر الشراء (جنيه)</label><input id="buy" type="number" min="0" placeholder="مثلاً 750000"></div><div><label for="reno">التشطيب والتجديد</label><input id="reno" type="number" min="0" placeholder="مثلاً 100000"></div></div>
+<div class="row"><div><label for="extra">مصاريف أخرى</label><input id="extra" type="number" min="0" placeholder="سمسرة / نقل / تسجيل"></div><div><label for="sell">سعر البيع المتوقع</label><input id="sell" type="number" min="0" placeholder="مثلاً 1050000"></div></div>
+<div class="row"><div><label for="months">مدة إعادة البيع (شهر)</label><input id="months" type="number" min="1" value="3"></div><div><label for="buffer">احتياطي مخاطر (%)</label><input id="buffer" type="number" min="0" value="5"></div></div>
+<button class="btn" onclick="evaluateDeal()">احسب الصفقة</button>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+<section class="card"><h3>قواعد غريب للفرص</h3><p>• لا يعتبر الإعلان صفقة مؤكدة قبل الاتصال بالمالك والتحقق من الملكية.</p><p>• يقارن السعر بعقارات مشابهة في نفس المنطقة والمساحة والحالة والدور.</p><p>• يحسب صافي الربح بعد التشطيب والسمسرة والمصاريف واحتياطي المخاطر.</p><p>• لا يوصي بالشراء اعتماداً على سعر الإعلان وحده.</p></section>
+<section class="card"><h3>حالة النسخة الحالية</h3><p class="hint">الحاسبة والواجهة تعملان محلياً. البحث التلقائي، مصادر الإعلانات، قاعدة البيانات، المساعد الذكي المتصل، والتنبيهات السحابية لم تُربط بعد. لن ندّعي أنها تعمل قبل اختبارها.</p></section>
+</main><footer>GHAREEB AI · Alexandria Real Estate · Build 0.1</footer>
+<script>
+function money(n){return new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(n)+' ج.م'}
+function evaluateDeal(){
+ const buy=+document.getElementById('buy').value||0,reno=+document.getElementById('reno').value||0,extra=+document.getElementById('extra').value||0,sell=+document.getElementById('sell').value||0,months=Math.max(1,+document.getElementById('months').value||1),buffer=Math.max(0,+document.getElementById('buffer').value||0);
+ const box=document.getElementById('result');box.style.display='block';
+ if(!buy||!sell){box.innerHTML='<span class="bad">أدخل سعر الشراء وسعر البيع المتوقع أولاً.</span>';return}
+ const base=buy+reno+extra,risk=base*buffer/100,total=base+risk,profit=sell-total,roi=profit/total*100;
+ const monthly=profit/months;
+ let verdict=profit<=0?'<span class="bad">ارفض الصفقة مبدئياً: لا يوجد ربح بعد الاحتياطي.</span>':roi<12?'<span class="warn">الربحية ضعيفة نسبياً: تفاوض على سعر شراء أقل أو راجع تقدير البيع.</span>':'<span class="good">مبدئياً تستحق دراسة ميدانية، وليست موافقة شراء نهائية.</span>';
+ box.innerHTML=`${verdict}<hr style="border-color:#24413e"><div>إجمالي التكلفة مع الاحتياطي: <strong>${money(total)}</strong></div><div>الربح/الخسارة التقديرية: <strong>${money(profit)}</strong></div><div>العائد على التكلفة: <strong>${roi.toFixed(1)}%</strong></div><div>متوسط الربح الشهري النظري: <strong>${money(monthly)}</strong></div><p class="hint">هذه نتيجة حسابية بناءً على الأرقام المدخلة فقط. لم يتم التحقق من سعر السوق أو حالة العقار أو المستندات.</p>`;
+}
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
